@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f7d5b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Catatan Keuangan</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2a24;--mute:#6b766f;--line:#e3e0d8;--acc:#2f7d5b;--warn:#c2410c;--bar:#e8efe9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#141916;--card:#1d2420;--ink:#e8eee9;--mute:#98a59d;--line:#2d3731;--acc:#5fc59a;--warn:#fb923c;--bar:#26302a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:4px 0 2px}
+h2{font-size:.95rem;margin:0 0 8px}
+.sub{color:var(--mute);font-size:.85rem;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.big{font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
+.big.neg{color:var(--warn)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 130px}
+.stat{font-size:.8rem;color:var(--mute)}
+.stat b{display:block;color:var(--ink);font-size:1rem}
+.track{height:10px;background:var(--bar);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.fill{height:100%;background:var(--acc);border-radius:99px}
+.fill.over{background:var(--warn)}
+label{display:block;font-size:.78rem;color:var(--mute);margin:8px 0 3px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 14px;background:var(--acc);color:#fff;font-weight:600;width:100%;margin-top:12px}
+button.ghost{background:transparent;color:var(--mute);width:auto;margin:0;padding:4px 8px;font-weight:400}
+.item{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+.item:first-of-type{border-top:0}
+.item small{color:var(--mute);display:block}
+.empty{color:var(--mute);font-size:.9rem;text-align:center;padding:10px}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem}
+.tip{padding:9px 11px;border-radius:10px;background:var(--bar);margin:6px 0;font-size:.9rem;border-left:4px solid var(--acc)}
+.tip.w{border-left-color:var(--warn)}
+.leg{display:flex;justify-content:space-between;font-size:.88rem;padding:3px 0}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.chart{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.chart svg{flex:0 0 130px;width:130px}
+.chart .legs{flex:1 1 180px}
+svg.line{width:100%;height:auto}
+.gl{stroke:var(--line);stroke-width:1}
+.ideal{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 3}
+.real{fill:none;stroke:var(--acc);stroke-width:2.5}
+.real.over{stroke:var(--warn)}
+.ct{fill:var(--ink);font-size:11px;font-weight:700}
+
+body{background:radial-gradient(1000px 360px at 50% -120px,rgba(47,125,91,.22),transparent),var(--bg)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#2f7d5b,#1e5a8a);color:#fff;border:0;box-shadow:0 8px 24px rgba(30,90,138,.28)}
+.hero .stat{color:rgba(255,255,255,.82)}
+.hero .big.neg{color:#fdba74}
+.ring{width:96px;flex:0 0 96px}
+.rb{fill:none;stroke:rgba(255,255,255,.25);stroke-width:10}
+.rf{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;transition:stroke-dasharray .6s}
+.rf.over{stroke:#fdba74}
+.ring text{fill:#fff;font-size:18px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.tile span{font-size:1.4rem}.tile small{color:var(--mute);font-size:.75rem}.tile b{font-size:1.05rem}
+.t1{background:rgba(249,115,22,.17)}.t2{background:rgba(59,130,246,.17)}.t3{background:rgba(168,85,247,.17)}.t4{background:rgba(47,125,91,.17)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{width:auto;margin:0;padding:7px 11px;border-radius:99px;background:var(--bar);color:var(--ink);font-weight:500;font-size:.85rem}
+.chip.on{background:var(--acc);color:#fff}
+.bar7{fill:var(--acc)}.bar7.o{fill:var(--warn)}
+.lim{stroke:var(--mute);stroke-dasharray:4 3;stroke-width:1.2}
+.dl{fill:var(--mute);font-size:9px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Catatan Keuangan</h1>
+  <div class="sub" id="periode"></div>
+
+  <div class="card hero">
+    <div><div class="stat">Sisa uang periode ini</div><div class="big" id="sisa">Rp0</div><div class="stat" id="persen"></div></div>
+    <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Persentase terpakai"><circle class="rb" cx="50" cy="50" r="42"/><circle id="rf" class="rf" cx="50" cy="50" r="42" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="rt" x="50" y="56" text-anchor="middle">0%</text></svg>
+  </div>
+
+  <div class="tiles">
+    <div class="tile t1"><span>💸</span><small>Terpakai</small><b id="out">-</b></div>
+    <div class="tile t2"><span>🎯</span><small>Jatah per hari</small><b id="harian">-</b></div>
+    <div class="tile t3"><span>🔥</span><small>Hari hemat beruntun</small><b id="streak">0 hari</b></div>
+    <div class="tile t4"><span>💰</span><small>Pemasukan</small><b id="in">-</b></div>
+  </div>
+
+  <div class="card"><h2>💡 Saran untukmu</h2><div id="saran"></div></div>
+
+  <div class="card">
+    <h2>Catat pengeluaran</h2>
+    <label for="jumlah">Jumlah (Rp)</label>
+    <input id="jumlah" type="number" inputmode="numeric" min="0" placeholder="mis. 35000">
+    <label>Kategori</label><div class="chips" id="chips"></div>
+    <label for="tgl">Tanggal</label><input id="tgl" type="date">
+    <label for="cat">Catatan (opsional)</label>
+    <input id="cat" type="text" placeholder="mis. makan siang">
+    <button id="tambah">Tambah</button>
+  </div>
+
+  <div class="card"><h2>📊 7 hari terakhir</h2><div id="minggu"></div></div>
+  <div class="card"><h2>🍩 Pengeluaran per kategori</h2><div id="donut"></div></div>
+  <div class="card"><h2>📈 Tren pengeluaran kumulatif</h2><div id="tren"></div></div>
+  <div class="card"><h2>Riwayat</h2><div id="riwayat"></div></div>
+
+  <div class="card">
+    <details>
+      <summary>Pengaturan</summary>
+      <label for="gaji">Pemasukan per periode (Rp)</label>
+      <input id="gaji" type="number" inputmode="numeric" min="0">
+      <label for="hari">Tanggal mulai periode (tanggal gajian)</label>
+      <input id="hari" type="number" min="1" max="28">
+      <label for="nabung">Target tabungan per periode (Rp)</label>
+      <input id="nabung" type="number" inputmode="numeric" min="0">
+      <button id="simpan">Simpan pengaturan</button>
+      <button id="reset" class="ghost" style="margin-top:12px;color:var(--warn)">Hapus semua data</button>
+    </details>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEY="catatan-keuangan-v1";
+  var CATS=["Makan & jajan","Utang & cicilan","Kos","Kebutuhan rumah","Perawatan diri","Pakaian","Transportasi","Tabungan","Lainnya"];
+  var COL=["#2f7d5b","#d97706","#2563eb","#9333ea","#db2777","#0891b2","#65a30d","#dc2626","#6b7280"];
+  var state={income:7000000,startDay:10,goal:0,tx:[],confirmReset:false};
+
+  try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){state.income=+p.income||state.income;state.startDay=+p.startDay||10;state.goal=+p.goal||0;state.tx=Array.isArray(p.tx)?p.tx:[];}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({income:state.income,startDay:state.startDay,goal:state.goal,tx:state.tx}));}catch(e){}}
+
+  var $=function(id){return document.getElementById(id)};
+  var rp=function(n){return "Rp"+Math.round(n).toLocaleString("id-ID")};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var iso=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+  var tglIndo=function(s){return new Date(s+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short"})};
+
+  function periode(){
+    var t=new Date(),y=t.getFullYear(),m=t.getMonth(),sd=state.startDay;
+    var start=t.getDate()>=sd?new Date(y,m,sd):new Date(y,m-1,sd);
+    var next=new Date(start.getFullYear(),start.getMonth()+1,sd);
+    var end=new Date(next.getFullYear(),next.getMonth(),next.getDate()-1);
+    var today=new Date(y,m,t.getDate());
+    var total=Math.round((end-start)/86400000)+1;
+    var left=Math.max(1,Math.round((end-today)/86400000)+1);
+    return {start:iso(start),end:iso(end),s:start,total:total,left:left,elapsed:Math.min(total,total-left+1)};
+  }
+
+  function donut(per,total){
+    var keys=Object.keys(per).sort(function(a,b){return per[b]-per[a]});
+    if(!keys.length)return '<div class="empty">Belum ada pengeluaran.</div>';
+    var r=40,C=2*Math.PI*r,off=0,arcs="",leg="";
+    keys.forEach(function(k){
+      var c=COL[CATS.indexOf(k)>=0?CATS.indexOf(k):8],len=per[k]/total*C;
+      arcs+='<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="18" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 60 60)"/>';
+      off+=len;
+      leg+='<div class="leg"><span><i style="background:'+c+'"></i>'+(EMO[CATS.indexOf(k)]||"")+" "+esc(k)+'</span><span>'+rp(per[k])+' · '+Math.round(per[k]/total*100)+'%</span></div>';
+    });
+    return '<div class="chart"><svg viewBox="0 0 120 120" role="img" aria-label="Diagram donat per kategori">'+arcs+'<text class="ct" x="60" y="64" text-anchor="middle">'+keys.length+' kategori</text></svg><div class="legs">'+leg+'</div></div>';
+  }
+
+  function tren(P,list){
+    var W=300,H=140,pd=10,n=P.total,cum=[],i,d,s=0;
+    var byDay={};list.forEach(function(x){byDay[x.tgl]=(byDay[x.tgl]||0)+x.jumlah});
+    for(i=0;i<P.elapsed;i++){d=new Date(P.s.getFullYear(),P.s.getMonth(),P.s.getDate()+i);s+=byDay[iso(d)]||0;cum.push(s);}
+    var max=Math.max(state.income,s,1);
+    var x=function(k){return pd+k*(W-2*pd)/Math.max(1,n-1)};
+    var y=function(v){return H-pd-v/max*(H-2*pd)};
+    var real=cum.map(function(v,k){return x(k).toFixed(1)+","+y(v).toFixed(1)}).join(" ");
+    var over=s>state.income*P.elapsed/n;
+    return '<svg class="line" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik pengeluaran kumulatif"><line class="gl" x1="'+pd+'" y1="'+(H-pd)+'" x2="'+(W-pd)+'" y2="'+(H-pd)+'"/><line class="gl" x1="'+pd+'" y1="'+pd+'" x2="'+pd+'" y2="'+(H-pd)+'"/><polyline class="ideal" points="'+x(0)+','+y(0)+' '+x(n-1)+','+y(state.income)+'"/><polyline class="real'+(over?' over':'')+'" points="'+real+'"/></svg><div class="stat">Garis putus-putus = laju ideal (habis tepat di akhir periode). Garis tebal = pengeluaranmu. Di atas garis putus-putus berarti terlalu cepat.</div>';
+  }
+
+  function saran(P,list,total,per){
+    var t=[],sisa=state.income-total,avg=total/P.elapsed,proy=avg*P.total;
+    if(!list.length)return '<div class="tip">Mulai catat pengeluaran hari ini. Saran akan muncul setelah ada data.</div>';
+    var jatah=(sisa-state.goal)/P.left;
+    if(proy>state.income){
+      t.push(['w','Dengan laju sekarang, proyeksi pengeluaran akhir periode '+rp(proy)+' (defisit '+rp(proy-state.income)+'). Usahakan maksimal '+rp(Math.max(0,jatah))+' per hari mulai sekarang.']);
+    }else{
+      t.push(['','Laju pengeluaranmu aman. Proyeksi akhir periode sisa sekitar '+rp(state.income-proy)+(state.goal?', target tabungan '+rp(state.goal)+(state.income-proy>=state.goal?' tercapai.':' belum tercapai.'):'. Pertimbangkan memindahkan sisanya ke tabungan.')]);
+    }
+    var keys=Object.keys(per).sort(function(a,b){return per[b]-per[a]});
+    if(keys.length&&per[keys[0]]/total>0.4&&keys[0]!=="Utang & cicilan"&&keys[0]!=="Kos"){
+      t.push(['w',keys[0]+' memakan '+Math.round(per[keys[0]]/total*100)+'% pengeluaran. Coba cari yang bisa dikurangi di kategori ini.']);
+    }
+    var wk=new Date();wk.setDate(wk.getDate()-6);var w0=iso(wk);
+    var w7=list.filter(function(x){return x.tgl>=w0}).reduce(function(a,x){return a+x.jumlah},0)/7;
+    if(jatah>0&&w7>jatah)t.push(['w','Rata-rata 7 hari terakhir '+rp(w7)+' per hari, di atas jatahmu '+rp(jatah)+'. Rem dulu beberapa hari.']);
+    var mk=per["Makan & jajan"]||0;
+    if(mk)t.push(['','Makan & jajan rata-rata '+rp(mk/P.elapsed)+' per hari. Bawa bekal beberapa kali seminggu bisa menurunkannya.']);
+    if(sisa<0)t.push(['w','Pengeluaran sudah melebihi pemasukan. Tunda belanja non-pokok sampai gajian berikutnya.']);
+    return t.map(function(a){return '<div class="tip '+a[0]+'">'+esc(a[1])+'</div>'}).join("");
+  }
+
+  function perHari(){var by={};state.tx.forEach(function(x){by[x.tgl]=(by[x.tgl]||0)+x.jumlah});return by;}
+  function streak(P){
+    var by=perHari(),base=(state.income-state.goal)/P.total,n=0,i,d;
+    for(i=P.elapsed-1;i>=1;i--){d=new Date(P.s.getFullYear(),P.s.getMonth(),P.s.getDate()+i-1);if((by[iso(d)]||0)<=base)n++;else break;}
+    return n;
+  }
+  function minggu(P){
+    var by=perHari(),base=Math.max(0,(state.income-state.goal)/P.total),v=[],lb=[],i,d,H=120,W=300;
+    var hr=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+    for(i=6;i>=0;i--){d=new Date();d.setDate(d.getDate()-i);v.push(by[iso(d)]||0);lb.push(hr[d.getDay()]);}
+    var mx=Math.max(base,Math.max.apply(null,v),1),bw=28,g=(W-7*bw)/8,o="";
+    v.forEach(function(a,k){var h=a/mx*(H-34),x=g+k*(bw+g);
+      o+='<rect class="bar7'+(a>base?' o':'')+'" x="'+x+'" y="'+(H-18-h)+'" width="'+bw+'" height="'+Math.max(h,1)+'" rx="5"/><text class="dl" x="'+(x+bw/2)+'" y="'+(H-5)+'" text-anchor="middle">'+lb[k]+'</text>'+(a?'<text class="dl" x="'+(x+bw/2)+'" y="'+(H-22-h)+'" text-anchor="middle">'+Math.round(a/1000)+'k</text>':'');});
+    var ly=H-18-base/mx*(H-34);
+    return '<svg class="line" viewBox="0 0 300 120" role="img" aria-label="Pengeluaran 7 hari terakhir">'+o+'<line class="lim" x1="0" x2="300" y1="'+ly+'" y2="'+ly+'"/></svg><div class="stat">Garis putus-putus = jatah harian rata-rata ('+rp(base)+'). Batang oranye melewati jatah.</div>';
+  }
+
+  function render(){
+    var P=periode();
+    var list=state.tx.filter(function(x){return x.tgl>=P.start&&x.tgl<=iso(new Date(P.s.getFullYear(),P.s.getMonth(),P.s.getDate()+P.total-1))}).sort(function(a,b){return a.tgl<b.tgl?1:a.tgl>b.tgl?-1:b.id-a.id});
+    var total=list.reduce(function(a,x){return a+x.jumlah},0);
+    var sisa=state.income-total;
+    var per={};list.forEach(function(x){per[x.kat]=(per[x.kat]||0)+x.jumlah});
+    $("periode").textContent="Periode "+tglIndo(P.start)+" · sisa "+P.left+" hari dari "+P.total;
+    $("sisa").textContent=rp(sisa);$("sisa").className="big"+(sisa<0?" neg":"");
+    var pc=state.income>0?Math.min(100,total/state.income*100):0;$("rf").setAttribute("stroke-dasharray",(pc*2.64)+" 264");$("rt").textContent=Math.round(pc)+"%";
+    $("rf").setAttribute("class","rf"+(total>state.income?" over":""));
+    $("persen").textContent=Math.round(state.income>0?total/state.income*100:0)+"% dari pemasukan sudah terpakai";
+    $("in").textContent=rp(state.income);$("out").textContent=rp(total);
+    var jt=(sisa-state.goal)/P.left;$("harian").textContent=jt>0?rp(jt):"Rp0";
+    $("saran").innerHTML=saran(P,list,total,per);
+    $("donut").innerHTML=donut(per,total);
+    $("tren").innerHTML=tren(P,list);$("minggu").innerHTML=minggu(P);$("streak").textContent=streak(P)+" hari";
+    $("riwayat").innerHTML=list.length?list.map(function(x){
+      return '<div class="item"><div><b>'+(EMO[CATS.indexOf(x.kat)]||"")+' '+esc(x.kat)+'</b>'+(x.cat?' · '+esc(x.cat):'')+'<small>'+tglIndo(x.tgl)+'</small></div><div style="text-align:right;white-space:nowrap">'+rp(x.jumlah)+' <button class="ghost" data-del="'+x.id+'" aria-label="Hapus">✕</button></div></div>';
+    }).join(""):'<div class="empty">Riwayat masih kosong.</div>';
+  }
+
+  var EMO=["🍜","🤝","🏠","🧺","🧴","👕","🛵","🏦","📦"];var pilih=CATS[0];
+  function chips(){$("chips").innerHTML=CATS.map(function(c,i){return '<button type="button" class="chip'+(c===pilih?' on':'')+'" data-k="'+i+'">'+EMO[i]+' '+esc(c)+'</button>'}).join("");}
+  chips();$("chips").onclick=function(e){var b=e.target.closest("button");if(!b)return;pilih=CATS[+b.getAttribute("data-k")];chips();};
+  $("tgl").value=iso(new Date());
+  $("gaji").value=state.income;$("hari").value=state.startDay;$("nabung").value=state.goal;
+
+  $("tambah").onclick=function(){
+    var j=parseInt($("jumlah").value,10);
+    if(!j||j<=0){$("jumlah").focus();return;}
+    state.tx.push({id:Date.now(),jumlah:j,kat:pilih,tgl:$("tgl").value||iso(new Date()),cat:$("cat").value.trim()});
+    $("jumlah").value="";$("cat").value="";save();render();
+  };
+  $("riwayat").onclick=function(e){
+    var id=e.target.getAttribute&&e.target.getAttribute("data-del");
+    if(!id)return;
+    state.tx=state.tx.filter(function(x){return String(x.id)!==id});save();render();
+  };
+  $("simpan").onclick=function(){
+    var g=parseInt($("gaji").value,10),h=parseInt($("hari").value,10),n=parseInt($("nabung").value,10);
+    if(g>=0)state.income=g;
+    if(h>=1&&h<=28)state.startDay=h;
+    state.goal=n>=0?n:0;
+    save();render();
+  };
+  $("reset").onclick=function(){
+    if(!state.confirmReset){state.confirmReset=true;$("reset").textContent="Yakin? Tekan sekali lagi untuk menghapus";return;}
+    state.tx=[];state.confirmReset=false;$("reset").textContent="Hapus semua data";save();render();
+  };
+  render();
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});}
+})();
+</script>
+</body>
+</html>
