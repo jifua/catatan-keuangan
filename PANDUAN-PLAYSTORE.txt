@@ -1,0 +1,28 @@
+PANDUAN: JIVA JADI APLIKASI DI HP DAN PLAY STORE
+
+A. PASANG UNTUK DIRIMU SENDIRI (gratis, 2 menit)
+1. Push isi folder ini ke GitHub (git add . ; git commit -m "Jiva v7" ; git push). Tunggu 1-3 menit.
+2. Android: buka https://jifua.github.io/catatan-keuangan/ di Chrome, ketuk "Pasang aplikasi" (atau menu titik tiga > Instal aplikasi).
+3. iPhone/iPad: buka di Safari > Bagikan > Tambah ke Layar Utama.
+Hasilnya: ikon Jiva di layar utama, terbuka layar penuh, jalan offline.
+
+B. APK UNTUK DIBAGI LANGSUNG (tanpa Play Store)
+1. Buka https://www.pwabuilder.com
+2. Masukkan URL aplikasi di atas > Start > Package for stores > Android.
+3. Unduh paket. Di dalamnya ada file .apk (untuk dibagikan/instal langsung) dan .aab (untuk Play Store).
+Catatan: simpan file signing key (.keystore) dan passwordnya. Kalau hilang, kamu tidak bisa update aplikasi.
+
+C. TERBIT DI GOOGLE PLAY STORE
+1. Daftar Google Play Console (biaya sekali bayar USD 25). Akun pribadi baru wajib uji tertutup: minimal 12 penguji selama 14 hari sebelum bisa rilis publik.
+2. Buat aplikasi > unggah file .aab dari PWABuilder.
+3. Siapkan: ikon 512x512 (jiva-512.png), gambar fitur 1024x500, minimal 2 screenshot HP, deskripsi, kebijakan privasi (URL), kategori Keuangan, formulir keamanan data.
+4. Digital Asset Links: tambahkan file /.well-known/assetlinks.json (isi diberikan PWABuilder) ke situs. Tanpa ini muncul bar alamat browser di aplikasi.
+   Untuk GitHub Pages di alamat /catatan-keuangan/, assetlinks harus ada di root domain (jifua.github.io). Lebih mudah pakai domain sendiri.
+5. Kirim untuk ditinjau.
+
+D. APP STORE iOS (kalau mau)
+Perlu Apple Developer Program (USD 99/tahun) dan Mac dengan Xcode. PWA dibungkus lewat Capacitor atau PWABuilder iOS. Apple sering menolak aplikasi yang hanya membungkus website, jadi sebaiknya tambahkan fitur native.
+
+E. SEBELUM DISEBARLUASKAN
+- Data tersimpan di HP masing-masing (tidak ada akun/server). Tulis itu di kebijakan privasi.
+- Jelaskan bahwa data hilang jika browser/aplikasi dihapus; ingatkan pakai Unduh cadangan.

@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<link rel="manifest" href="manifest.json?v=6">
+<link rel="manifest" href="manifest.json?v=7">
 <link rel="apple-touch-icon" href="jiva-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jiva">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Jiva</title>
 <link rel="icon" href="jiva-192.png">
 <style>
@@ -125,6 +129,11 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
 .sg{background:#f7f8fc;border-radius:14px;padding:11px}.sg .mute{font-size:.74rem}.sg b{display:block;font-size:1.02rem;letter-spacing:-.02em}
 .sg.neg b{color:var(--warn)}.sg.pos b{color:var(--ok)}
 #sseg button{font-size:.8rem;padding:9px 4px}
+.inst{display:none}.inst.show{display:block}
+.inst .row{display:flex;gap:12px;align-items:center}.inst img{width:48px;height:48px;border-radius:12px}
+.inst ol{margin:10px 0 0;padding-left:20px;font-size:.88rem;color:var(--mute);line-height:1.6}.inst ol b{color:var(--ink)}
+.inst .x{margin-left:auto;border:0;background:none;font-size:1.3rem;color:var(--mute);cursor:pointer}
+.inst .btn{margin-top:12px}
 </style>
 </head>
 <body>
@@ -144,6 +153,11 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
   </div>
 
   <section class="tab on" id="t-home">
+    <div class="card inst" id="instHome">
+      <div class="row"><img src="jiva-192.png" alt=""><div><b>Pasang Jiva di HP</b><div class="mute">Buka seperti aplikasi biasa, tanpa browser.</div></div><button class="x" id="instX" aria-label="Tutup">×</button></div>
+      <button class="btn" id="instBtn">Pasang aplikasi</button>
+      <ol id="instIos"><li>Buka halaman ini di <b>Safari</b></li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah)</li><li>Pilih <b>Tambah ke Layar Utama</b></li></ol>
+    </div>
     <div class="card hero">
       <div class="mute">Sisa uang periode ini</div>
       <div class="big" id="sisa">Rp0</div>
@@ -215,6 +229,12 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
       <label for="nabung">Target tabungan per periode (Rp)</label><input id="nabung" type="number" inputmode="numeric" min="0">
       <button class="btn" id="simpan">Simpan pengaturan</button>
     </div>
+    <div class="card" id="instSet">
+      <h2>📲 Pasang aplikasi</h2>
+      <div class="mute" id="instState">Pasang Jiva di layar utama supaya terbuka seperti aplikasi dari Play Store.</div>
+      <button class="btn" id="instBtn2">Pasang aplikasi</button>
+      <ol id="instAnd" style="margin:10px 0 0;padding-left:20px;font-size:.88rem;line-height:1.6" class="mute"><li>Android: buka di <b>Chrome</b>, ketuk <b>⋮</b> lalu <b>Instal aplikasi</b></li><li>iPhone/iPad: buka di <b>Safari</b>, ketuk <b>Bagikan</b> lalu <b>Tambah ke Layar Utama</b></li></ol>
+    </div>
     <div class="card">
       <h2>💾 Cadangan data</h2>
       <div class="mute">Simpan cadangan sebelum ganti HP atau membersihkan data browser.</div>
@@ -276,7 +296,7 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
 ["Jumlah utang (Rp)","Debt amount (Rp)"],["Tambah utang","Add debt"],["Nama","Name"],["mis. Ni Yet","e.g. Ni Yet"],["mis. makan siang","e.g. lunch"],["Batas","Limit"],
 ["Gaji pokok per periode (Rp)","Base salary per period (Rp)"],["Daftar bank (pisahkan koma)","Bank list (comma-separated)"],["Gaji diterima lewat","Salary received via"],
 ["Tanggal mulai periode (tanggal gajian)","Period start day (payday)"],["Target tabungan per periode (Rp)","Savings goal per period (Rp)"],["Simpan pengaturan","Save settings"],
-["💾 Cadangan data","💾 Data backup"],["Simpan cadangan sebelum ganti HP atau membersihkan data browser.","Back up before changing phones or clearing browser data."],
+["📲 Pasang aplikasi","📲 Install app"],["Pasang aplikasi","Install app"],["Pasang Jiva di HP","Install Jiva on your phone"],["Buka seperti aplikasi biasa, tanpa browser.","Opens like a normal app, no browser."],["Pasang Jiva di layar utama supaya terbuka seperti aplikasi dari Play Store.","Add Jiva to your home screen so it opens like a Play Store app."],["Buka halaman ini di ","Open this page in "],["Ketuk tombol ","Tap "],["Pilih ","Choose "],["Tambah ke Layar Utama","Add to Home Screen"],["Bagikan","Share"],["(kotak dengan panah)","(box with arrow)"],["Android: buka di ","Android: open in "],["Instal aplikasi","Install app"],["iPhone/iPad: buka di ","iPhone/iPad: open in "],["lalu ","then "],["💾 Cadangan data","💾 Data backup"],["Simpan cadangan sebelum ganti HP atau membersihkan data browser.","Back up before changing phones or clearing browser data."],
 ["Unduh cadangan (.json)","Download backup (.json)"],["Pulihkan dari cadangan","Restore from backup"],["Hapus semua data","Delete all data"],
 ["Kategori","Category"],["Dibayar lewat","Paid via"],["Diterima lewat","Received via"],["Tanggal","Date"],["Catatan (opsional)","Note (optional)"],["Simpan pengeluaran","Save expense"],["Simpan pemasukan","Save income"],
 ["+10rb","+10k"],["+25rb","+25k"],["+50rb","+50k"],["Catat pengeluaran","Add expense"],["Hapus","Delete"],
@@ -544,6 +564,27 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
   $("lang").onclick=function(){S.lang=S.lang==="en"?"id":"en";save();chips();render();};
   $("sseg").onclick=function(e){var b=e.target.closest("button");if(!b)return;sr=b.dataset.r;[].forEach.call($("sseg").children,function(x){x.classList.toggle("on",x===b)});renderSumm(periode());applyLang();};
   render();
+  /* ---- Pasang aplikasi ---- */
+  (function(){
+    var dp=null,ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+    var hide=false;try{hide=localStorage.getItem("jiva_inst_x")==="1"}catch(e){}
+    function show(el,v){if(el)el.style.display=v?"":"none"}
+    function ui(){
+      var home=$("instHome"),set=$("instSet");
+      if(standalone){home.classList.remove("show");$("instState").textContent=L("Jiva sudah terpasang di HP ini.","Jiva is already installed on this device.");show($("instBtn2"),false);show($("instAnd"),false);return}
+      var can=!!dp;
+      show($("instBtn"),can);show($("instBtn2"),can);show($("instIos"),ios&&!can);
+      $("instAnd").style.display=can?"none":"";
+      if(!hide&&(can||ios))home.classList.add("show");else home.classList.remove("show");
+    }
+    function go(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;ui()})}
+    window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;ui()});
+    window.addEventListener("appinstalled",function(){standalone=true;dp=null;ui()});
+    $("instBtn").onclick=go;$("instBtn2").onclick=go;
+    $("instX").onclick=function(){hide=true;try{localStorage.setItem("jiva_inst_x","1")}catch(e){}ui()};
+    ui();
+  })();
   if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 })();
 </script>
