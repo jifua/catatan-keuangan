@@ -1,5 +1,5 @@
-const CACHE = "jiva-v5";
-const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
+const CACHE = "jiva-v6";
+const FILES = ["./", "index.html", "manifest.json?v=6", "jiva-192.png", "jiva-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
   self.skipWaiting();
