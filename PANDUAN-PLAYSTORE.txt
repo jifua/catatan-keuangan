@@ -15,7 +15,7 @@ Catatan: simpan file signing key (.keystore) dan passwordnya. Kalau hilang, kamu
 C. TERBIT DI GOOGLE PLAY STORE
 1. Daftar Google Play Console (biaya sekali bayar USD 25). Akun pribadi baru wajib uji tertutup: minimal 12 penguji selama 14 hari sebelum bisa rilis publik.
 2. Buat aplikasi > unggah file .aab dari PWABuilder.
-3. Siapkan: ikon 512x512 (jiva-512.png), gambar fitur 1024x500, minimal 2 screenshot HP, deskripsi, kebijakan privasi (URL), kategori Keuangan, formulir keamanan data.
+3. Siapkan: ikon 512x512 (logo-512.png), gambar fitur 1024x500, minimal 2 screenshot HP, deskripsi, kebijakan privasi (URL), kategori Keuangan, formulir keamanan data.
 4. Digital Asset Links: tambahkan file /.well-known/assetlinks.json (isi diberikan PWABuilder) ke situs. Tanpa ini muncul bar alamat browser di aplikasi.
    Untuk GitHub Pages di alamat /catatan-keuangan/, assetlinks harus ada di root domain (jifua.github.io). Lebih mudah pakai domain sendiri.
 5. Kirim untuk ditinjau.
@@ -26,3 +26,10 @@ Perlu Apple Developer Program (USD 99/tahun) dan Mac dengan Xcode. PWA dibungkus
 E. SEBELUM DISEBARLUASKAN
 - Data tersimpan di HP masing-masing (tidak ada akun/server). Tulis itu di kebijakan privasi.
 - Jelaskan bahwa data hilang jika browser/aplikasi dihapus; ingatkan pakai Unduh cadangan.
+
+
+F. UPDATE APLIKASI YANG SUDAH TERPASANG
+- Dipasang lewat Chrome (PWA): setiap kamu git push, buka aplikasinya. Akan muncul banner "Versi baru Jiva tersedia" dengan tombol Perbarui. Ada juga tombol "Cek pembaruan" di Pengaturan. Ikon/nama baru di layar utama diperbarui Chrome sendiri dalam beberapa hari (kadang lebih cepat).
+- APK dari PWABuilder: tampilan dan fitur ikut berubah otomatis karena APK membuka situsmu. Yang tidak ikut: ikon peluncur dan nama bawaan APK. Untuk itu buat APK baru di PWABuilder: naikkan "App version" dan "version code", pakai SIGNING KEY YANG SAMA (unggah keystore lama), lalu pasang APK baru DI ATAS yang lama tanpa menghapus. HP akan menawarkan Update dan datamu aman.
+- Kalau signing key atau package ID berbeda, Android menolak menimpa. Aplikasi lama harus dihapus dulu (cadangkan data lewat Pengaturan > Unduh cadangan).
+- Di Indonesia sejak 30 September 2026, APK yang belum terdaftar developer butuh langkah tambahan saat dipasang atau diupdate (alur lanjutan, atau daftarkan paket lewat Android Developer Console). Cek developer.android.com/developer-identity untuk langkah terbaru.

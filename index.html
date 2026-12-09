@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<link rel="manifest" href="manifest.json?v=7">
-<link rel="apple-touch-icon" href="jiva-192.png">
+<link rel="manifest" href="manifest.json?v=8">
+<link rel="apple-touch-icon" href="logo-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jiva">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Jiva</title>
-<link rel="icon" href="jiva-192.png">
+<link rel="icon" href="logo-192.png">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#eceff5;--p:#4f46e5;--pl:#eef2ff;--ok:#059669;--warn:#ea580c}
 *{box-sizing:border-box}
@@ -21,7 +21,7 @@ main{max-width:1080px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .hi{font-size:.85rem;color:var(--mute)}
 .brandname{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
-.brandname b{background:linear-gradient(135deg,#4f46e5,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brandname b{background:linear-gradient(135deg,#6d1b9c,#cf2273);-webkit-background-clip:text;background-clip:text;color:transparent}
 .chip{display:inline-block;background:var(--pl);color:var(--p);font-size:.75rem;font-weight:600;padding:5px 11px;border-radius:99px}
 .card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.05);margin-bottom:14px}
 h2{font-size:.95rem;margin:0 0 12px;font-weight:700}
@@ -111,7 +111,7 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .brandrow{display:flex;gap:12px;align-items:center}
-.logo{width:46px;height:46px;border-radius:15px;box-shadow:0 8px 18px rgba(79,70,229,.35);flex:0 0 46px}
+.logo{width:46px;height:46px;border-radius:15px;box-shadow:0 8px 18px rgba(207,34,115,.35);flex:0 0 46px}
 .seg{display:flex;background:#f1f3f9;border-radius:14px;padding:4px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:700;color:var(--mute);cursor:pointer;transition:all .25s}
 .seg button.on{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(15,23,42,.1)}
@@ -134,6 +134,13 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
 .inst ol{margin:10px 0 0;padding-left:20px;font-size:.88rem;color:var(--mute);line-height:1.6}.inst ol b{color:var(--ink)}
 .inst .x{margin-left:auto;border:0;background:none;font-size:1.3rem;color:var(--mute);cursor:pointer}
 .inst .btn{margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:.85rem;opacity:0;pointer-events:none;transition:all .3s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.upd{position:fixed;z-index:70;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-140px);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 12px 30px rgba(15,23,42,.2);font-size:.88rem;font-weight:600;max-width:94vw}
+.upd.on{transform:translate(-50%,0)}
+.upd .c{margin:0}
+.set h2{margin-bottom:4px}
+.hint{font-size:.78rem;color:var(--mute);margin-top:4px}
 </style>
 </head>
 <body>
@@ -148,13 +155,36 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
 
 <main>
   <div class="top">
-    <div class="brandrow"><svg class="logo" viewBox="0 0 64 64" aria-label="Logo Jiva"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M40 25V36A11 11 0 0 1 29 47A11 11 0 0 1 19.5 41.5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="13" r="5.5" fill="#fbbf24"/><circle cx="40" cy="13" r="3" fill="none" stroke="#f59e0b" stroke-width="1.2"/></svg><div><div class="hi" id="hi"></div><div class="brandname"><b>Jiva</b></div></div></div>
+    <div class="brandrow"><svg class="logo" role="img" aria-label="Logo Jiva" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="jvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d1b9c"/><stop offset=".5" stop-color="#cf2273"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient>
+<radialGradient id="jvgl" cx=".5" cy=".4" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="jvgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+<linearGradient id="jvsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3d6"/><stop offset="1" stop-color="#ffc9b8"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#jvbg)"/>
+<rect width="512" height="512" rx="112" fill="url(#jvgl)"/>
+<g transform="translate(256 244) scale(0.84) translate(-262 -236)">
+<path d="M232 138C224 192 220 264 244 314L264 306C250 262 254 198 264 148Z" fill="#fff" fill-opacity=".96"/>
+<path d="M324 196V320A80 80 0 0 1 244 400A80 80 0 0 1 186 376" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round"/>
+<path d="M232 118L236 44L284 90Z" fill="#fff"/><path d="M360 118L356 44L308 90Z" fill="#fff"/>
+<path d="M243 106L244 70L268 92Z" fill="#fbb6c9"/><path d="M349 106L348 70L324 92Z" fill="#fbb6c9"/>
+<circle cx="296" cy="168" r="84" fill="#fff"/>
+<rect x="266" y="220" width="32" height="64" rx="14" fill="url(#jvsk)"/>
+<ellipse cx="282" cy="184" rx="46" ry="58" fill="url(#jvsk)"/>
+<path d="M253 182q9 -10 18 0M295 182q9 -10 18 0" stroke="#6d1b9c" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M270 216q12 10 24 0" stroke="#c81e5b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<circle cx="251" cy="200" r="8" fill="#ff7fa0" fill-opacity=".45"/><circle cx="313" cy="200" r="8" fill="#ff7fa0" fill-opacity=".45"/>
+<path d="M240 192h13M242 204l11 -3M324 192h-13M322 204l-11 -3" stroke="#6d1b9c" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="362" cy="392" r="32" fill="url(#jvgd)"/><circle cx="362" cy="392" r="20" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="4.5"/>
+</g></svg><div><div class="hi" id="hi"></div><div class="brandname"><b>Jiva</b></div></div></div>
     <div style="display:flex;gap:8px;align-items:center"><button class="lg" id="lang" aria-label="Language">EN</button><span class="chip" id="periode"></span></div>
   </div>
 
   <section class="tab on" id="t-home">
+    <div class="card" id="setup" style="display:none;background:#fff7ed"><h2>👋 Atur dulu gaji kamu</h2><div class="mute">Gaji pokok masih Rp0. Isi di Pengaturan supaya sisa uang dan jatah harian dihitung dengan benar.</div><button class="btn s" id="setupbtn">Buka Pengaturan</button></div>
     <div class="card inst" id="instHome">
-      <div class="row"><img src="jiva-192.png" alt=""><div><b>Pasang Jiva di HP</b><div class="mute">Buka seperti aplikasi biasa, tanpa browser.</div></div><button class="x" id="instX" aria-label="Tutup">×</button></div>
+      <div class="row"><img src="logo-192.png" alt=""><div><b>Pasang Jiva di HP</b><div class="mute">Buka seperti aplikasi biasa, tanpa browser.</div></div><button class="x" id="instX" aria-label="Tutup">×</button></div>
       <button class="btn" id="instBtn">Pasang aplikasi</button>
       <ol id="instIos"><li>Buka halaman ini di <b>Safari</b></li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah)</li><li>Pilih <b>Tambah ke Layar Utama</b></li></ol>
     </div>
@@ -220,14 +250,22 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
   </section>
 
   <section class="tab" id="t-set">
-    <div class="card">
-      <h2>Pengaturan</h2>
-      <label for="gaji">Gaji pokok per periode (Rp)</label><input id="gaji" type="number" inputmode="numeric" min="0">
-      <label for="banks">Daftar bank (pisahkan koma)</label><input id="banks" type="text" placeholder="BNI, BRI, Mandiri">
+    <div class="card set">
+      <h2>💼 Keuangan</h2>
+      <div class="mute">Isi gaji dan tanggal gajian supaya periode dan jatah harian akurat. Perubahan tersimpan otomatis.</div>
+      <label for="gaji">Gaji pokok per periode (Rp)</label><input id="gaji" type="number" inputmode="numeric" min="0" placeholder="0">
+      <label for="hari">Tanggal gajian (mulai periode)</label><input id="hari" type="number" inputmode="numeric" min="1" max="28" placeholder="10">
       <label for="gvia">Gaji diterima lewat</label><select id="gvia"></select>
-      <label for="hari">Tanggal mulai periode (tanggal gajian)</label><input id="hari" type="number" min="1" max="28">
-      <label for="nabung">Target tabungan per periode (Rp)</label><input id="nabung" type="number" inputmode="numeric" min="0">
-      <button class="btn" id="simpan">Simpan pengaturan</button>
+      <label for="nabung">Target tabungan per periode (Rp)</label><input id="nabung" type="number" inputmode="numeric" min="0" placeholder="0">
+    </div>
+    <div class="card set">
+      <h2>🏦 Bank</h2>
+      <div class="mute">Daftar bank yang kamu pakai. Muncul saat memilih metode Bank.</div>
+      <label for="banks">Daftar bank (pisahkan koma)</label><input id="banks" type="text" placeholder="BNI, BRI, Mandiri">
+    </div>
+    <div class="card set">
+      <h2>🌐 Bahasa</h2>
+      <div class="seg" id="lseg" style="margin:8px 0 0"><button data-l="id" class="on">Indonesia</button><button data-l="en">English</button></div>
     </div>
     <div class="card" id="instSet">
       <h2>📲 Pasang aplikasi</h2>
@@ -235,16 +273,25 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
       <button class="btn" id="instBtn2">Pasang aplikasi</button>
       <ol id="instAnd" style="margin:10px 0 0;padding-left:20px;font-size:.88rem;line-height:1.6" class="mute"><li>Android: buka di <b>Chrome</b>, ketuk <b>⋮</b> lalu <b>Instal aplikasi</b></li><li>iPhone/iPad: buka di <b>Safari</b>, ketuk <b>Bagikan</b> lalu <b>Tambah ke Layar Utama</b></li></ol>
     </div>
-    <div class="card">
-      <h2>💾 Cadangan data</h2>
+    
+    <div class="card set">
+      <h2>💾 Data & cadangan</h2>
       <div class="mute">Simpan cadangan sebelum ganti HP atau membersihkan data browser.</div>
       <button class="btn s" id="ekspor">Unduh cadangan (.json)</button>
       <label for="impor">Pulihkan dari cadangan</label><input id="impor" type="file" accept=".json,application/json">
+      <button class="btn d" id="rset">Reset pengaturan</button>
       <button class="btn d" id="reset">Hapus semua data</button>
+    </div>
+    <div class="card set">
+      <h2>ℹ️ Tentang Jiva</h2>
+      <div class="mute" id="about"></div>
+      <button class="btn s" id="cekupd">Cek pembaruan</button>
     </div>
   </section>
 </main>
 
+<div class="upd" id="upd"><span>✨ Versi baru Jiva tersedia</span><button class="c on" id="updbtn">Perbarui</button><button class="x" id="updx" aria-label="Hapus">✕</button></div>
+<div class="toast" id="toast"></div>
 <button class="fab" id="fab" aria-label="Catat pengeluaran">+</button>
 <div class="ov" id="ov"></div>
 <div class="sh" id="sh" role="dialog" aria-label="Catat pengeluaran">
@@ -268,9 +315,9 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
   var INCATS=["Bonus","Freelance","Transfer masuk","Jual barang","Lainnya"],INEMO=["🎁","💻","🔁","🛍️","✨"];
   var VIAS=["Cash","Transfer","QRIS","Bank"],VEMO=["💵","🔁","📱","🏧"];
   var IN=0;
-  var S={income:7000000,startDay:10,goal:0,tx:[],budgets:{},debts:[],gvia:"Bank",banks:["BNI","BRI","Mandiri"],lang:"id"};
+  var S={income:0,startDay:10,goal:0,tx:[],budgets:{},debts:[],gvia:"Bank",banks:["BNI","BRI","Mandiri"],lang:"id"};
   try{var r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")load(r);}catch(e){}
-  function load(r){S.income=+r.income||S.income;S.startDay=+r.startDay||10;S.goal=+r.goal||0;S.tx=Array.isArray(r.tx)?r.tx:[];S.budgets=r.budgets&&typeof r.budgets==="object"?r.budgets:{};S.debts=Array.isArray(r.debts)?r.debts:[];S.gvia=typeof r.gvia==="string"&&r.gvia?r.gvia:"Bank";S.banks=Array.isArray(r.banks)&&r.banks.length?r.banks.map(String):["BNI","BRI","Mandiri"];S.lang=r.lang==="en"?"en":"id";}
+  function load(r){S.income=(r.income!==undefined&&r.income!==null&&isFinite(+r.income))?Math.max(0,+r.income):0;S.startDay=+r.startDay||10;S.goal=+r.goal||0;S.tx=Array.isArray(r.tx)?r.tx:[];S.budgets=r.budgets&&typeof r.budgets==="object"?r.budgets:{};S.debts=Array.isArray(r.debts)?r.debts:[];S.gvia=typeof r.gvia==="string"&&r.gvia?r.gvia:"Bank";S.banks=Array.isArray(r.banks)&&r.banks.length?r.banks.map(String):["BNI","BRI","Mandiri"];S.lang=r.lang==="en"?"en":"id";}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
   var $=function(i){return document.getElementById(i)};
@@ -314,6 +361,7 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
 ["Arus kas bersih: ","Net cash flow: "],["Gaji pokok","Base salary"],["Otomatis tiap periode","Automatic each period"],[" + tambahan "," + extra "],
 ["Tidak ada transaksi.","No transactions."],["Belum ada transaksi. Ketuk tombol + untuk mencatat.","No transactions yet. Tap + to add one."],
 [" · sisa "," · remaining "],["Sisa total utang: ","Total remaining debt: "],["Belum ada utang tercatat.","No debts recorded."],["Bayar","Pay"],[" per hari"," per day"],["Tren pengeluaran","Spending trend"],["Diagram per kategori","Chart by category"],["7 hari terakhir","Last 7 days"],["Persentase terpakai","Percent spent"]];
+  DICT.push(["💼 Keuangan","💼 Finance"],["Isi gaji dan tanggal gajian supaya periode dan jatah harian akurat. Perubahan tersimpan otomatis.","Set your salary and payday so periods and daily allowances are accurate. Changes save automatically."],["Tanggal gajian (mulai periode)","Payday (period start)"],["🏦 Bank","🏦 Banks"],["Daftar bank yang kamu pakai. Muncul saat memilih metode Bank.","The banks you use. Shown when you pick the Bank method."],["🌐 Bahasa","🌐 Language"],["💾 Data & cadangan","💾 Data & backup"],["Reset pengaturan","Reset settings"],["ℹ️ Tentang Jiva","ℹ️ About Jiva"],["Cek pembaruan","Check for updates"],["✨ Versi baru Jiva tersedia","✨ A new version of Jiva is available"],["Perbarui","Update"],["👋 Atur dulu gaji kamu","👋 Set your salary first"],["Gaji pokok masih Rp0. Isi di Pengaturan supaya sisa uang dan jatah harian dihitung dengan benar.","Base salary is still Rp0. Set it in Settings so your balance and daily allowance are calculated correctly."],["Buka Pengaturan","Open Settings"]);
   DICT.sort(function(a,b){return b[0].length-a[0].length});
   function L(a,b){return S.lang==="en"?b:a}
   function LOC(){return S.lang==="en"?"en-GB":"id-ID"}
@@ -328,7 +376,7 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
   }
   function applyLang(){
     try{
-      document.documentElement.lang=S.lang;
+      document.documentElement.lang=S.lang;syncLang();
       if(!document.createTreeWalker)return;
       var w=document.createTreeWalker(document.body,4),n,p;
       while((n=w.nextNode())){p=n.parentNode;if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE"||p.className==="u")continue;if(!n.nodeValue.trim())continue;if(n._o===undefined)n._o=n.nodeValue;var v=trText(n._o);if(n.nodeValue!==v)n.nodeValue=v;}
@@ -436,7 +484,7 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
     $("tren").innerHTML=tren(P,list);$("donut").innerHTML=donut(per,total);$("minggu").innerHTML=minggu(P);
     $("saran").innerHTML=saran(P,list,total,per);
     $("recent").innerHTML=list.length?list.slice(0,5).map(function(x){return item(x,false)}).join(""):'<div class="empty">Belum ada transaksi. Ketuk tombol + untuk mencatat.</div>';
-    renderMore(P,list,total,per,inl,extra);renderSumm(P);renderTx(list);renderPlan(per);applyLang();
+    renderMore(P,list,total,per,inl,extra);renderSumm(P);renderTx(list);renderPlan(per);renderMisc();applyLang();
   }
 
   function vl(k){return k?" · "+vem(k)+" "+k:"";}
@@ -556,8 +604,21 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
     if(d.pay){x=S.debts.filter(function(a){return String(a.id)===d.pay})[0];if(!x)return;
       var v=parseInt(prompt(L("Jumlah yang dibayar (Rp)","Amount paid (Rp)"),Math.max(0,x.total-x.paid)),10);if(!v||v<=0)return;
       v=Math.min(v,x.total-x.paid);x.paid+=v;S.tx.push({id:Date.now(),jumlah:v,kat:"Utang & cicilan",tgl:iso(new Date()),cat:"Bayar "+x.nama});save();render();}};
-  $("simpan").onclick=function(){var g=parseInt($("gaji").value,10),h=parseInt($("hari").value,10),n=parseInt($("nabung").value,10);
-    if(g>=0)S.income=g;var want=$("gvia").value,bs=$("banks").value.split(",").map(function(x){return x.trim()}).filter(Boolean);if(bs.length)S.banks=bs;S.gvia=want;buildVia(want);if(h>=1&&h<=28)S.startDay=h;S.goal=n>=0?n:0;save();render();$("simpan").textContent=L("Tersimpan ✓","Saved ✓");setTimeout(function(){$("simpan").textContent=L("Simpan pengaturan","Save settings")},1500);};
+  function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},1700);}
+  function fillSet(){$("gaji").value=S.income||"";$("hari").value=S.startDay;$("nabung").value=S.goal||"";$("banks").value=S.banks.join(", ");}
+  function syncLang(){var q=$("lseg");if(q)[].forEach.call(q.children,function(b){b.classList.toggle("on",b.dataset.l===S.lang)});}
+  function renderMisc(){
+    $("setup").style.display=S.income>0?"none":"block";
+    $("about").textContent=L("Jiva versi 8 · "+S.tx.length+" transaksi tersimpan di perangkat ini. Data tidak dikirim ke server mana pun.","Jiva version 8 · "+S.tx.length+" transactions stored on this device. Data is never sent to any server.");
+  }
+  function saveSet(){
+    var g=parseInt($("gaji").value,10),h=parseInt($("hari").value,10),n=parseInt($("nabung").value,10),want=$("gvia").value,bs=$("banks").value.split(",").map(function(x){return x.trim()}).filter(Boolean);
+    S.income=g>0?g:0;if(h>=1&&h<=28)S.startDay=h;S.goal=n>0?n:0;if(bs.length)S.banks=bs;S.gvia=want;buildVia(want);fillSet();save();render();toast(L("Pengaturan tersimpan ✓","Settings saved ✓"));
+  }
+  ["gaji","hari","nabung","gvia","banks"].forEach(function(i){$(i).onchange=saveSet});
+  $("lseg").onclick=function(e){var b=e.target.closest("button");if(!b)return;S.lang=b.dataset.l;save();chips();render();toast(L("Bahasa Indonesia dipilih ✓","English selected ✓"));};
+  $("setupbtn").onclick=function(){document.querySelector('#nav button[data-t="set"]').click();};
+  $("rset").onclick=function(){if(!confirm(L("Kembalikan pengaturan ke awal? Transaksi tidak dihapus.","Reset settings to defaults? Transactions are kept.")))return;S.income=0;S.startDay=10;S.goal=0;S.banks=["BNI","BRI","Mandiri"];S.gvia="Bank";S.budgets={};buildVia("Bank");fillSet();save();render();toast(L("Pengaturan dikembalikan ✓","Settings reset ✓"));};
   $("ekspor").onclick=function(){var b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="jiva-cadangan-"+iso(new Date())+".json";document.body.appendChild(a);a.click();a.remove();};
   $("impor").onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||!Array.isArray(o.tx))throw 0;load(o);save();$("banks").value=S.banks.join(", ");buildVia(S.gvia);$("gaji").value=S.income;$("hari").value=S.startDay;$("nabung").value=S.goal;render();alert(L("Data berhasil dipulihkan.","Data restored."));}catch(x){alert(L("File cadangan tidak valid.","Invalid backup file."));}};rd.readAsText(f);};
   var rs=0;$("reset").onclick=function(){if(!confirm(L("Hapus semua data? Tindakan ini tidak bisa dibatalkan.","Delete all data? This cannot be undone.")))return;S.tx=[];S.budgets={};S.debts=[];save();render();};
@@ -585,7 +646,22 @@ input:focus,select:focus{border-color:var(--p);background:#fff}
     $("instX").onclick=function(){hide=true;try{localStorage.setItem("jiva_inst_x","1")}catch(e){}ui()};
     ui();
   })();
-  if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+  var updShown=false,swReg=null;
+  function showUpd(){updShown=true;$("upd").classList.add("on");}
+  $("updbtn").onclick=function(){location.reload();};
+  $("updx").onclick=function(){$("upd").classList.remove("on");};
+  if("serviceWorker" in navigator)window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      swReg=reg;var had=!!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)showUpd();had=true;});
+      document.addEventListener("visibilitychange",function(){if(!document.hidden)reg.update().catch(function(){});});
+    }).catch(function(){});
+  });
+  $("cekupd").onclick=function(){
+    if(!swReg){toast(L("Pembaruan otomatis hanya aktif saat dibuka dari alamat web.","Automatic updates only work when opened from the web address."));return;}
+    toast(L("Memeriksa pembaruan…","Checking for updates…"));updShown=false;
+    swReg.update().then(function(){setTimeout(function(){if(!updShown)toast(L("Kamu sudah memakai versi terbaru ✓","You're on the latest version ✓"))},1800)}).catch(function(){toast(L("Gagal memeriksa. Cek koneksi internet.","Could not check. Check your connection."))});
+  };
 })();
 </script>
 </body>
