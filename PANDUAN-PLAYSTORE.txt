@@ -33,3 +33,10 @@ F. UPDATE APLIKASI YANG SUDAH TERPASANG
 - APK dari PWABuilder: tampilan dan fitur ikut berubah otomatis karena APK membuka situsmu. Yang tidak ikut: ikon peluncur dan nama bawaan APK. Untuk itu buat APK baru di PWABuilder: naikkan "App version" dan "version code", pakai SIGNING KEY YANG SAMA (unggah keystore lama), lalu pasang APK baru DI ATAS yang lama tanpa menghapus. HP akan menawarkan Update dan datamu aman.
 - Kalau signing key atau package ID berbeda, Android menolak menimpa. Aplikasi lama harus dihapus dulu (cadangkan data lewat Pengaturan > Unduh cadangan).
 - Di Indonesia sejak 30 September 2026, APK yang belum terdaftar developer butuh langkah tambahan saat dipasang atau diupdate (alur lanjutan, atau daftarkan paket lewat Android Developer Console). Cek developer.android.com/developer-identity untuk langkah terbaru.
+
+
+CATATAN UPDATE (v9)
+- Cara update: timpa semua file di repo dengan isi zip ini (termasuk inter.woff2), lalu git add . / git commit / git push.
+- Isi aplikasi (tampilan, fitur, logo di dalam aplikasi) ikut berubah otomatis di HP yang sudah terpasang. Aplikasi menampilkan banner "Versi baru tersedia", tinggal ketuk Perbarui.
+- Yang TIDAK berubah otomatis: ikon dan nama di layar utama HP. Itu tertanam di APK. Kalau mau ikon baru, buat APK baru di PWABuilder dengan keystore yang SAMA dan package ID yang SAMA, lalu pasang di atas yang lama. Android menawarkan "Update" tanpa perlu hapus aplikasi, dan data tetap aman.
+- Aplikasi sekarang punya pintasan tekan-lama di ikon: "Catat pengeluaran" dan "Catat pemasukan".

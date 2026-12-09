@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Jiva",
   "short_name": "Jiva",
-  "description": "Dashboard keuangan pribadi yang bersih dan elegan",
+  "description": "Catatan keuangan pribadi yang rapi, elegan, dan bisa dipakai offline",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -32,5 +32,29 @@
   ],
   "categories": [
     "finance"
+  ],
+  "shortcuts": [
+    {
+      "name": "Catat pengeluaran",
+      "short_name": "Pengeluaran",
+      "url": "./?add=out",
+      "icons": [
+        {
+          "src": "logo-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Catat pemasukan",
+      "short_name": "Pemasukan",
+      "url": "./?add=in",
+      "icons": [
+        {
+          "src": "logo-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
